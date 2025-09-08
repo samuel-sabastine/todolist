@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/styles/app.css" />
+    <title>Todo List Beta Version</title>
+  </head>
+  <body>
+    <section id="list_section">
+      <h1 style="text-align: center">TO DO LIST</h1>
+      <div style="display: flex; flex-wrap: nowrap; gap: 5px;">
+        <span class="span_input">
+          <img width="20px" height="20px" src="static/img/search-svgrepo-com.svg" alt=>
+          <input placeholder="Search note..." type="search" id="search_input" />
+        </span>
+
+        <span style="display: flex; gap: 7px">
+          <button id ="filterbtn">Filter</button>
+          <button id="toggle_btn">
+
+            <img id="dark_toggle" width="20px" height="17px" src="static/img/dark-mode.svg">
+            <img id="light_toggle" width="20px" height="17px" src="static/img/light-mode-svgrepo-com.svg">
+          </button>
+        </span>
+      </div>
+      <div id="list_base"></div>
+      <span id="button_holder"></span>
+
+      <button id="btn_add">
+        <img width="30px" height="30px" src="static/img/plus-icon.svg" alt=>
+
+      </button>
+     
+      </button>
+    </section>
+    <script src="/static/script/app.js"></script>
+  </body>
+</html>
