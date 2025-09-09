@@ -1,10 +1,10 @@
 const btnAdd = document.getElementById("btn_add")
 const listBase = document.getElementById("list_base")
-const searchInput=document.getElementById("search_input")
-const toggleBtn=document.getElementById("toggle_btn")
- const listSection=document.getElementById("list_section")
- const darkToggle=document.getElementById("dark_toggle")
- const lightToggle=document.getElementById("light_toggle")
+const searchInput = document.getElementById("search_input")
+const toggleBtn = document.getElementById("toggle_btn")
+const listSection = document.getElementById("list_section")
+const darkToggle = document.getElementById("dark_toggle")
+const lightToggle = document.getElementById("light_toggle")
 
 
 
@@ -52,9 +52,9 @@ class listManager {
         const btnCancel = document.createElement("button");
 
         const btnSave = document.createElement("button")
-        const toggleBtn=
+        const toggleBtn =
 
-        btnCancel.textContent = "Cancel"
+            btnCancel.textContent = "Cancel"
         btnSave.textContent = "save"
 
         btnCancel.classList.add("cancel_btn")
@@ -69,7 +69,7 @@ class listManager {
 
 
         });
-        btnCancel.addEventListener("click",()=>{
+        btnCancel.addEventListener("click", () => {
             taskInput.remove()
             btnCancel.remove()
             btnSave.remove()
@@ -89,8 +89,8 @@ class listManager {
         this.addTaskContanier(obj.task, index);
 
     }
-    renderTask(task=this.task_list) {
-        listBase.innerHTML=""
+    renderTask(task = this.task_list) {
+        listBase.innerHTML = ""
         task.forEach((Data, index) => {
             this.task(Data.task);
 
@@ -100,8 +100,8 @@ class listManager {
         this.task_list[index].task = task;
         this.renderTask();
     }
-    searchTasks(query){
-        const filtered=this.task_list.filter((t)=>t.task.toLowerCase().includes(query.toLowerCase()))
+    searchTasks(query) {
+        const filtered = this.task_list.filter((t) => t.task.toLowerCase().includes(query.toLowerCase()))
         this.renderTask(filtered)
     }
     deleteTask() {
@@ -114,35 +114,35 @@ class listManager {
 
 }
 const tasskManager = new listManager();
-class UImanager{
-    constructor(){
-        this.isToggle=false
-        darkToggle.style.display="block"
-        lightToggle.style.display="none"
-        
+class UImanager {
+    constructor() {
+        this.isToggle = false
+        darkToggle.style.display = "block"
+        lightToggle.style.display = "none"
+
 
     }
-    darkMode(){
-        listSection.style.backgroundColor="black"
-        this.isToggle=true
-        lightToggle.style.display="block"
-        darkToggle.style.display="none"
+    darkMode() {
+        listSection.style.backgroundColor = "black"
+        this.isToggle = true
+        lightToggle.style.display = "block"
+        darkToggle.style.display = "none"
     }
-    toggle(){
-        if(this.isToggle===fales){
+    toggle() {
+        if (this.isToggle === fales) {
             this.darkMode()
 
         }
-        else{
+        else {
             this.lightMode()
         }
     }
 }
-const uiManager=new UImanager
+const uiManager = new UImanager
 
-searchInput.addEventListener("input",(e)=>{
+searchInput.addEventListener("input", (e) => {
     tasskManager.searchTasks(e.target.value)
 });
 
-toggleBtn.addEventListener("click",()=>UImanager.darkMode)
+toggleBtn.addEventListener("click", () => UImanager.darkMode)
 btnAdd.addEventListener("click", () => { tasskManager.addTask() });
